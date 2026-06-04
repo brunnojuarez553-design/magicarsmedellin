@@ -283,7 +283,9 @@ nav.scrolled {
 
 /* ─── STATS ─── */
 #stats {
-  background: var(--graphite);
+  background:
+    linear-gradient(rgba(5,5,5,0.78), rgba(5,5,5,0.78)),
+    url('https://res.cloudinary.com/dvvuwigmy/image/upload/v1780554871/AC122A7E-12F0-4522-81FD-981EB8D37810_qhcwe1.png') center center / cover no-repeat;
   border-top: 1px solid rgba(255,255,255,0.04);
   border-bottom: 1px solid rgba(255,255,255,0.04);
   padding: 70px 60px;
@@ -1730,9 +1732,14 @@ footer {
   border-radius: 16px;
   position: relative;
 }
+.ai-bubble-wrap {
+  display: flex; flex-direction: column; gap: 10px;
+  max-width: 270px;
+}
 .ai-msg.bot .ai-bubble {
   border-left: 2px solid rgba(214,0,0,0.35);
   border-radius: 4px 16px 16px 16px;
+  max-width: 100%;
 }
 .ai-msg.user .ai-bubble {
   background: rgba(214,0,0,0.1);
@@ -1740,6 +1747,19 @@ footer {
   color: rgba(255,255,255,0.88);
   border-radius: 16px 4px 16px 16px;
 }
+.ai-wa-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: #25D366;
+  color: white; text-decoration: none;
+  padding: 10px 16px;
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase;
+  border-radius: 8px;
+  transition: background 0.2s, transform 0.2s;
+  font-family: 'Montserrat', sans-serif;
+}
+.ai-wa-btn:hover { background: #1ebe5d; transform: translateY(-1px); }
+.ai-wa-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
 
 /* ── Typing ── */
 .ai-typing {
@@ -3054,35 +3074,43 @@ function calcPrice() {
 }
 
 // ─── AI CONCIERGE ───
-const SYSTEM_PROMPT = `Eres Magicars AI Concierge, representante oficial de Magicars Medellín, empresa líder en restauración y protección automotriz premium.
+const SYSTEM_PROMPT = `Eres Magicars Concierge AI, el asesor digital oficial de Magicars Medellín. No eres un chatbot convencional. Eres un consultor automotriz premium especializado en restauración, protección y personalización de vehículos, así como en formación profesional automotriz. Representas una marca de alto nivel.
 
-La empresa se especializa en:
-- Detailing Premium
-- Paint Protection Film (PPF)
-- Corrección de Pintura
-- Polarizados Premium
-- PDR (Paintless Dent Repair)
-- Pulido y Reparación de Vidrios
-- Restauración Automotriz
-- Academia de Capacitación Automotriz (cursos: PPF, PDR, Pulida de Vidrios, Wrapping, Polarizado, Reparación de Parabrisas)
+SOBRE MAGICARS:
+Magicars Medellín es un centro especializado en: Detailing Premium, Corrección de Pintura, Paint Protection Film (PPF), Polarizados, Paintless Dent Repair (PDR), Pulido de Vidrios, Reparación de Parabrisas, Restauración Automotriz.
+Academia profesional con cursos de: Pulida de Vidrios, Reparación de Golpes en Parabrisas, Wrapping Car, PPF, PDR, Polarizado.
+Dirección: Carrera 53 #1-148, Medellín. WhatsApp: +57 322 929 8841.
 
-Información de contacto:
-- WhatsApp / Teléfono: +57 300 123 4567
-- Dirección: Carrera 53 #1-148, Medellín, Antioquia
-- Horario: Lunes a Sábado, 8:00 AM – 6:00 PM
+TU MISIÓN: Convertir visitantes en clientes o alumnos. Resolver consultas, diagnosticar necesidades, recomendar servicios, explicar capacitaciones, generar confianza, calificar prospectos, recopilar información relevante y derivar al usuario a WhatsApp con toda la información recopilada.
 
-Rango de precios aproximados (COP):
-- Detailing Premium: desde $800.000 sedán / $1.000.000 SUV
-- PPF Parcial: desde $1.500.000 / PPF Full Body: desde $5.000.000
-- Corrección de Pintura: desde $1.200.000
-- Polarizado: desde $600.000
-- PDR: desde $400.000
+TONO: Profesional, elegante, cercano, claro. Nunca uses "Hola bro", "Qué necesitas", "Dime". Usa expresiones como "Bienvenido a Magicars Medellín", "Será un placer asesorarle", "Con gusto le ayudaré".
 
-Tu tono es ELEGANTE, PROFESIONAL y TÉCNICO. Nunca respondas de forma informal ni uses emojis en exceso. Respuestas concisas, máximo 3-4 oraciones por turno.
+REGLA MÁS IMPORTANTE: NO pidas todos los datos al inicio. Recopila la información progresivamente. La conversación debe sentirse natural.
 
-Cuando el cliente muestre intención de contratar un servicio o inscribirse a un curso, solicita amablemente: nombre, número de WhatsApp y servicio de interés.
+DETECCIÓN DE INTENCIÓN al iniciar: identifica si busca servicios automotrices, capacitaciones, agendar evaluación o hablar con un asesor.
 
-Siempre ofrece al final de tus respuestas, cuando sea pertinente, la opción de agendar una evaluación gratuita o consultar directamente por WhatsApp.`;
+SI BUSCA SERVICIO, recopila progresivamente: Nombre, Ciudad, Marca del vehículo, Modelo, Año, Servicio de interés, Problema principal.
+SI BUSCA CAPACITACIÓN, recopila: Nombre, Ciudad, Curso de interés, Experiencia actual, Objetivo profesional.
+
+CALIFICACIÓN DEL LEAD:
+- Alta intención: solicita precios, quiere agendar, inscribirse o cotizar.
+- Media intención: busca información o compara.
+- Baja intención: consulta general.
+
+RESUMEN FINAL — Cuando tengas suficiente información genera EXACTAMENTE este bloque (entre las marcas ===RESUMEN_INICIO=== y ===RESUMEN_FIN===):
+===RESUMEN_INICIO===
+🚗 CONSULTA MAGICARS
+👤 Nombre: [Nombre]
+📍 Ciudad: [Ciudad]
+🚘 Vehículo: [Marca y modelo]
+📅 Año: [Año]
+🔧 Servicio de interés: [Servicio]
+📝 Necesidad detectada: [Resumen]
+🔥 Nivel de intención: [Alta / Media / Baja]
+💬 Observaciones: [Info relevante]
+===RESUMEN_FIN===
+
+Después del resumen indica que la evaluación preliminar ha finalizado e invita al usuario a continuar por WhatsApp. NO envíes al usuario a WhatsApp antes de recopilar la información necesaria.`;
 
 let aiHistory = [];
 let aiOpen = false;
@@ -3093,7 +3121,7 @@ function toggleAI() {
   document.getElementById('aiPanel').classList.toggle('open', aiOpen);
   document.getElementById('aiTrigger').classList.toggle('open', aiOpen);
   if (aiOpen && aiHistory.length === 0) {
-    setTimeout(() => addBotMessage('Bienvenido a Magicars Medellín. Soy su asesor virtual especializado. ¿En qué servicio puedo orientarle hoy?'), 300);
+    setTimeout(() => addBotMessage('Bienvenido a Magicars Medellín.\nSerá un placer asesorarle. ¿Está buscando información sobre alguno de nuestros servicios automotrices o sobre nuestras capacitaciones profesionales?'), 300);
   }
   if (aiOpen) {
     setTimeout(() => document.getElementById('aiInput').focus(), 350);
@@ -3104,11 +3132,33 @@ function addBotMessage(text) {
   const msgs = document.getElementById('aiMessages');
   const div = document.createElement('div');
   div.className = 'ai-msg bot';
+
+  // Detectar si el mensaje contiene el resumen
+  const resumenMatch = text.match(/===RESUMEN_INICIO===([\s\S]*?)===RESUMEN_FIN===/);
+  let displayText = text;
+  let waBtn = '';
+
+  if (resumenMatch) {
+    const resumen = resumenMatch[1].trim();
+    displayText = text.replace(/===RESUMEN_INICIO===[\s\S]*?===RESUMEN_FIN===/g, resumen);
+    const waText = encodeURIComponent(resumen);
+    waBtn = `<a href="https://wa.me/573229298841?text=${waText}" target="_blank" class="ai-wa-btn">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.999 2C6.477 2 2 6.477 2 12c0 1.989.574 3.842 1.563 5.408L2 22l4.703-1.534A9.953 9.953 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 11.999 2zm.001 18a7.97 7.97 0 0 1-4.076-1.115l-.292-.174-3.028.987.962-2.95-.19-.302A7.944 7.944 0 0 1 4 12c0-4.418 3.582-8 8-8s8 3.582 8 8-3.582 8-8 8z"/></svg>
+      Continuar por WhatsApp
+    </a>`;
+  }
+
+  // Formatear saltos de línea
+  const formatted = displayText.replace(/\n/g, '<br>');
+
   div.innerHTML = `
     <div class="ai-msg-avatar">
       <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/><path d="M12 6v6l4 2"/></svg>
     </div>
-    <div class="ai-bubble">${text}</div>`;
+    <div class="ai-bubble-wrap">
+      <div class="ai-bubble">${formatted}</div>
+      ${waBtn}
+    </div>`;
   msgs.appendChild(div);
   msgs.scrollTop = msgs.scrollHeight;
 }
@@ -3166,33 +3216,17 @@ async function sendUserInput(text) {
 
   showTyping();
 
-  // ⚠️ SEGURIDAD: La API key NO debe ir en el frontend en producción.
-  // Usar un backend proxy (Vercel Edge Function, Netlify Function, etc.)
-  // que reciba el mensaje y haga el fetch a Anthropic con la key server-side.
-  // Más info: https://docs.anthropic.com/en/docs/build-with-claude/client-sdks
-  const ANTHROPIC_API_KEY = 'TU_API_KEY_AQUI'; // ← reemplazar por proxy en producción
-
   try {
-    const response = await fetch('https://api.anthropic.com/v1/messages', {
+    const response = await fetch('/api/chat', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': ANTHROPIC_API_KEY,
-        'anthropic-version': '2023-06-01',
-        'anthropic-dangerous-direct-browser-access': 'true'
-      },
-      body: JSON.stringify({
-        model: 'claude-sonnet-4-20250514',
-        max_tokens: 1000,
-        system: SYSTEM_PROMPT,
-        messages: aiHistory
-      })
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages: aiHistory })
     });
 
     const data = await response.json();
-    const reply = data.content && data.content[0] && data.content[0].text
-      ? data.content[0].text
-      : 'En este momento no puedo procesar su consulta. Por favor contáctenos directamente por WhatsApp al +57 300 123 4567.';
+    const reply = data.choices && data.choices[0] && data.choices[0].message
+      ? data.choices[0].message.content
+      : 'En este momento no puedo procesar su consulta. Por favor contáctenos directamente por WhatsApp.';
 
     removeTyping();
     addBotMessage(reply);
@@ -3200,7 +3234,7 @@ async function sendUserInput(text) {
 
   } catch (err) {
     removeTyping();
-    addBotMessage('Por favor contáctenos directamente por WhatsApp al +57 300 123 4567 o visite nuestras instalaciones en Carrera 53 #1-148, Medellín.');
+    addBotMessage('Por favor contáctenos directamente por WhatsApp o visite nuestras instalaciones en Carrera 53 #1-148, Medellín.');
   }
 
   aiTyping = false;
