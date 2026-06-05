@@ -1400,32 +1400,44 @@ footer {
   /* AI Concierge */
   #ai-concierge { bottom: 20px; right: 16px; }
   .ai-panel {
-    position: fixed;
-    bottom: 0; right: 0; left: 0;
-    width: 100%;
+    position: fixed !important;
+    bottom: 0 !important;
+    right: 0 !important;
+    left: 0 !important;
+    top: auto !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
     border-radius: 20px 20px 0 0;
-    max-height: 92svh;
-    height: 92svh;
+    max-height: 88svh;
+    height: 88svh;
     transform-origin: bottom center;
     display: flex;
     flex-direction: column;
+    transform: translateY(100%);
   }
-  .ai-panel.open { transform: translateY(0) scale(1); }
+  .ai-panel.open {
+    transform: translateY(0) !important;
+    opacity: 1 !important;
+    pointer-events: all !important;
+  }
   .ai-messages {
     flex: 1;
     min-height: 0;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
   }
+  .ai-header { flex-shrink: 0; }
+  .ai-chips { flex-shrink: 0; }
   .ai-input-wrap {
     padding: 12px 16px;
-    padding-bottom: max(12px, env(safe-area-inset-bottom));
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
     flex-shrink: 0;
   }
+  .ai-bubble, .ai-bubble-wrap { max-width: calc(100vw - 120px); }
   .ai-trigger-wrap { width: 60px; height: 60px; }
   .ai-trigger { width: 60px; height: 60px; }
-  .ai-input { font-size: 16px; } /* evita zoom en iOS */
-  .ai-chips { gap: 8px; padding: 10px 16px 4px; flex-shrink: 0; }
+  .ai-input { font-size: 16px; }
+  .ai-chips { gap: 8px; padding: 10px 16px 4px; }
   .ai-chip { font-size: 10px; padding: 9px 14px; min-height: 36px; }
 }
 
@@ -1902,7 +1914,7 @@ footer {
 
 @media (max-width: 600px) {
   #ai-concierge { bottom: 20px; right: 16px; }
-  .ai-panel { width: calc(100vw - 32px); right: 0; }
+  .ai-panel { width: 100vw !important; right: 0 !important; left: 0 !important; }
   .ai-trigger-wrap { width: 60px; height: 60px; }
   .ai-trigger { width: 60px; height: 60px; }
 }
@@ -3136,7 +3148,7 @@ RESUMEN FINAL — Cuando tengas suficiente información genera EXACTAMENTE este 
 💬 Observaciones: [Info relevante]
 ===RESUMEN_FIN===
 
-Después del resumen indica que la evaluación preliminar ha finalizado e invita al usuario a continuar por WhatsApp. NO envíes al usuario a WhatsApp antes de recopilar la información necesaria.`;
+Después del resumen indica que la evaluación preliminar ha finalizado e invita al usuario a continuar por WhatsApp. IMPORTANTE: El saludo de bienvenida ya fue enviado automáticamente. NO repitas la bienvenida ni te presentes de nuevo. Respondé directamente a lo que el usuario dice.`;
 
 let aiHistory = [];
 let aiOpen = false;
@@ -3147,7 +3159,9 @@ function toggleAI() {
   document.getElementById('aiPanel').classList.toggle('open', aiOpen);
   document.getElementById('aiTrigger').classList.toggle('open', aiOpen);
   if (aiOpen && aiHistory.length === 0) {
-    setTimeout(() => addBotMessage('Bienvenido a Magicars Medellín.\nSerá un placer asesorarle. ¿Está buscando información sobre alguno de nuestros servicios automotrices o sobre nuestras capacitaciones profesionales?'), 300);
+    const welcomeMsg = 'Bienvenido a Magicars Medellín.\nSerá un placer asesorarle. ¿Está buscando información sobre alguno de nuestros servicios automotrices o sobre nuestras capacitaciones profesionales?';
+    setTimeout(() => addBotMessage(welcomeMsg), 300);
+    aiHistory.push({ role: 'assistant', content: welcomeMsg });
   }
   if (aiOpen) {
     setTimeout(() => document.getElementById('aiInput').focus(), 350);
