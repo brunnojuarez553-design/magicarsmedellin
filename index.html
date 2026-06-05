@@ -6,7 +6,7 @@
   ║  1. API KEY: Reemplazar 'TU_API_KEY_AQUI' en el JS          ║
   ║     → Ideal: usar un backend proxy (Vercel/Netlify fn)       ║
   ║                                                              ║
-  ║  2. TELÉFONO: Reemplazar +57 300 123 4567 (buscar y remp.)  ║
+  ║  2. TELÉFONO: Reemplazar +57 301 667 4716 (buscar y remp.)  ║
   ║     → Aparece en: footer, AI system prompt, CTA             ║
   ║                                                              ║
   ║  3. DIRECCIÓN: Reemplazar Carrera 53 #1-148 si es distinta  ║
@@ -1404,14 +1404,28 @@ footer {
     bottom: 0; right: 0; left: 0;
     width: 100%;
     border-radius: 20px 20px 0 0;
-    max-height: 75svh;
+    max-height: 92svh;
+    height: 92svh;
     transform-origin: bottom center;
+    display: flex;
+    flex-direction: column;
   }
   .ai-panel.open { transform: translateY(0) scale(1); }
+  .ai-messages {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .ai-input-wrap {
+    padding: 12px 16px;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+    flex-shrink: 0;
+  }
   .ai-trigger-wrap { width: 60px; height: 60px; }
   .ai-trigger { width: 60px; height: 60px; }
   .ai-input { font-size: 16px; } /* evita zoom en iOS */
-  .ai-chips { gap: 8px; padding: 10px 16px 4px; }
+  .ai-chips { gap: 8px; padding: 10px 16px 4px; flex-shrink: 0; }
   .ai-chip { font-size: 10px; padding: 9px 14px; min-height: 36px; }
 }
 
@@ -1932,7 +1946,7 @@ footer {
 <!-- HERO -->
 <section id="hero">
   <div class="hero-video-bg">
-    <video autoplay muted loop playsinline preload="auto">
+    <video id="heroVideo" autoplay muted loop playsinline preload="auto">
       <source src="https://res.cloudinary.com/dvvuwigmy/video/upload/v1780551734/insta_video_27108_q8aecu.mp4" type="video/mp4">
     </video>
   </div>
@@ -2552,7 +2566,7 @@ document.querySelectorAll('.vid-poster').forEach(function(v) {
       <div class="config-result-note">Precio referencial. El valor final se determina en evaluación presencial gratuita.</div>
     </div>
     <div class="config-btn-wrap">
-      <a href="https://wa.me/573001234567" target="_blank" class="btn-primary">
+      <a href="https://wa.me/573016674716" target="_blank" class="btn-primary">
         Solicitar Evaluación Gratuita
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>
@@ -2566,11 +2580,11 @@ document.querySelectorAll('.vid-poster').forEach(function(v) {
   <h2 class="cta-h2">Tu vehículo merece<br>un estándar <strong>superior</strong></h2>
   <p class="cta-sub">Agenda tu evaluación presencial gratuita y descubre el potencial oculto de tu vehículo.</p>
   <div class="cta-btns">
-    <a href="https://wa.me/573001234567" target="_blank" class="btn-red-big">
+    <a href="https://wa.me/573016674716" target="_blank" class="btn-red-big">
       Agendar Evaluación
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </a>
-    <a href="https://wa.me/573001234567" target="_blank" class="btn-wa">
+    <a href="https://wa.me/573016674716" target="_blank" class="btn-wa">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
       WhatsApp
     </a>
@@ -2622,7 +2636,7 @@ document.querySelectorAll('.vid-poster').forEach(function(v) {
       </div>
       <div class="footer-contact-item">
         <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.37a16 16 0 0 0 6.29 6.29l1.46-1.41a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        <span>+57 300 123 4567<br>WhatsApp disponible</span>
+        <span>+57 301 667 4716<br>WhatsApp disponible</span>
       </div>
       <div class="footer-contact-item">
         <svg viewBox="0 0 24 24" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -2680,6 +2694,18 @@ document.querySelectorAll('.vid-poster').forEach(function(v) {
 </div>
 
 <script>
+// ─── HERO VIDEO AUTOPLAY ───
+(function() {
+  const heroVid = document.getElementById('heroVideo');
+  if (!heroVid) return;
+  heroVid.muted = true;
+  const tryPlay = () => heroVid.play().catch(() => {});
+  tryPlay();
+  document.addEventListener('touchstart', tryPlay, { once: true });
+  document.addEventListener('click', tryPlay, { once: true });
+  window.addEventListener('load', tryPlay);
+})();
+
 // ─── CURSOR (solo en dispositivos con mouse) ───
 const cursor = document.getElementById('cursor');
 const ring = document.getElementById('cursorRing');
@@ -2748,7 +2774,7 @@ function openAcademia() {
     html{scroll-behavior:smooth;}
     body{background:var(--black);color:var(--white);font-family:'Montserrat',sans-serif;font-weight:300;overflow-x:hidden;min-height:100vh;}
     .acad-header{position:relative;background:url('https://res.cloudinary.com/dvvuwigmy/image/upload/v1780553988/1150E63F-7010-435F-98F9-A2942BA10C95_cril0g.jpg') center center / cover no-repeat;padding:80px 60px 100px;text-align:center;overflow:hidden;border-bottom:1px solid rgba(255,255,255,0.04);}
-    .acad-header::before{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(5,5,5,0.72) 0%,rgba(5,5,5,0.55) 50%,rgba(5,5,5,0.82) 100%);pointer-events:none;}
+    .acad-header::before{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(5,5,5,0.88) 0%,rgba(5,5,5,0.78) 50%,rgba(5,5,5,0.92) 100%);pointer-events:none;}
     .acad-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.012) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.012) 1px,transparent 1px);background-size:80px 80px;}
     .acad-topbar{position:relative;display:flex;align-items:center;justify-content:space-between;max-width:1200px;margin:0 auto 60px;}
     .acad-topbar img{height:60px;width:auto;object-fit:contain;}
@@ -2757,9 +2783,9 @@ function openAcademia() {
     .acad-close svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;}
     .acad-tag{position:relative;display:inline-flex;align-items:center;gap:12px;font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--red);margin-bottom:24px;}
     .acad-tag::before,.acad-tag::after{content:'';width:24px;height:1px;background:var(--red);}
-    .acad-h1{position:relative;font-weight:200;font-size:clamp(36px,5vw,68px);line-height:1.1;letter-spacing:-1px;color:var(--white);margin-bottom:8px;}
+    .acad-h1{position:relative;font-weight:200;font-size:clamp(36px,5vw,68px);line-height:1.1;letter-spacing:-1px;color:var(--white);margin-bottom:8px;text-shadow:0 2px 24px rgba(0,0,0,0.9),0 0 60px rgba(0,0,0,0.7);}
     .acad-h1 strong{font-weight:800;display:block;}
-    .acad-sub{position:relative;font-size:15px;font-weight:300;line-height:1.8;color:var(--silver-dim);max-width:600px;margin:24px auto 0;}
+    .acad-sub{position:relative;font-size:15px;font-weight:300;line-height:1.8;color:rgba(255,255,255,0.9);max-width:600px;margin:24px auto 0;text-shadow:0 1px 12px rgba(0,0,0,0.95);}
     .acad-stats{position:relative;display:flex;gap:0;justify-content:center;max-width:700px;margin:52px auto 0;border:1px solid rgba(255,255,255,0.06);}
     .acad-stat{flex:1;padding:28px 20px;text-align:center;border-right:1px solid rgba(255,255,255,0.06);}
     .acad-stat:last-child{border-right:none;}
@@ -2881,7 +2907,7 @@ function openAcademia() {
 
   const starSvg = '<svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>';
   const arrowSvg = '<svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
-  const wa = (curso) => 'https://wa.me/573001234567?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20curso%20de%20' + encodeURIComponent(curso);
+  const wa = (curso) => 'https://wa.me/573016674716?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20curso%20de%20' + encodeURIComponent(curso);
 
   const courses = [
     {
@@ -2981,7 +3007,7 @@ function openAcademia() {
         '<div class="cm-meta-item"><div class="cm-meta-label">Cupos</div><div class="cm-meta-val"><span>'+c.cupos+'</span></div></div>'+
         '<div class="cm-meta-item"><div class="cm-meta-label">Disponibilidad</div><div class="cm-meta-val"><span>'+c.inicio+'</span></div></div>'+
         '</div>';
-      var waUrl = 'https://wa.me/573001234567?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20curso%20de%20'+encodeURIComponent(c.name);
+      var waUrl = 'https://wa.me/573016674716?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20curso%20de%20'+encodeURIComponent(c.name);
       document.getElementById('cm-footer').innerHTML =
         '<a href="'+waUrl+'" target="_blank" class="cm-cta">Reservar Cupo <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>';
       var overlay = document.getElementById('cm-overlay');
@@ -3002,7 +3028,7 @@ function openAcademia() {
   '<script>function openVideoFS(){var fs=document.getElementById("acad-fs");var v=document.getElementById("acad-vid-fs");fs.classList.add("open");v.currentTime=0;v.play();document.body.style.overflow="hidden";}function closeVideoFS(){var fs=document.getElementById("acad-fs");var v=document.getElementById("acad-vid-fs");fs.classList.remove("open");v.pause();document.body.style.overflow="";}document.addEventListener("keydown",function(e){if(e.key==="Escape")closeVideoFS();});<\/script>' +
   '<div class="courses-wrap"><div class="sh"><div class="sh-tag">Programas de Formación</div><h2 class="sh-h2">Domina cada <strong>especialidad</strong></h2></div><div class="cgrid">' + coursesHTML + '</div></div>' +
   '<div class="met-section"><div class="met-inner"><div><div class="met-tag">Metodología</div><h2 class="met-h2">Aprendizaje que<strong>transforma</strong></h2><p class="met-p">Nuestra metodología combina teoría especializada con práctica intensiva en vehículos reales, bajo la guía de técnicos con más de una década en el sector.</p><p class="met-p">Cada egresado cuenta con las habilidades y certificación para desempeñarse de forma independiente o integrarse a talleres de alto nivel.</p></div><div><div class="mit"><div class="mit-icon"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div><div><div class="mit-title">Práctica en Vehículos Reales</div><div class="mit-desc">Entrenamiento directo sobre autos de clientes activos del taller, con supervisión de expertos en cada etapa.</div></div></div><div class="mit"><div class="mit-icon"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div><div><div class="mit-title">Material de Estudio Incluido</div><div class="mit-desc">Manuales técnicos, fichas de proceso y acceso a biblioteca digital especializada en automotriz premium.</div></div></div><div class="mit"><div class="mit-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><div><div class="mit-title">Certificación Oficial</div><div class="mit-desc">Diploma avalado por Magicars Academia con respaldo de la trayectoria de la empresa en el mercado premium colombiano.</div></div></div><div class="mit"><div class="mit-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div><div class="mit-title">Grupos Reducidos</div><div class="mit-desc">Máximo 6 alumnos por cohorte para garantizar atención personalizada y máximo aprovechamiento.</div></div></div></div></div></div>' +
-  '<div class="cta-section"><div class="cta-tag">Comienza Hoy</div><h2 class="cta-h2">¿Listo para convertirte<br>en <strong>especialista</strong>?</h2><p class="cta-sub">Los cupos son limitados. Asegura tu lugar en la próxima cohorte y empieza a construir tu carrera en la industria automotriz premium.</p><div class="cta-btns"><a href="https://wa.me/573001234567?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20los%20cursos%20de%20la%20Academia%20Magicars" target="_blank" class="cta-bp">Consultar por WhatsApp <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><button onclick="window.close()" class="cta-bo"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Volver al Sitio</button></div></div>' +
+  '<div class="cta-section"><div class="cta-tag">Comienza Hoy</div><h2 class="cta-h2">¿Listo para convertirte<br>en <strong>especialista</strong>?</h2><p class="cta-sub">Los cupos son limitados. Asegura tu lugar en la próxima cohorte y empieza a construir tu carrera en la industria automotriz premium.</p><div class="cta-btns"><a href="https://wa.me/573016674716?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20los%20cursos%20de%20la%20Academia%20Magicars" target="_blank" class="cta-bp">Consultar por WhatsApp <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><button onclick="window.close()" class="cta-bo"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Volver al Sitio</button></div></div>' +
   '<div class="acad-footer"><div class="af-brand">MAGICARS<span> — </span>ACADEMIA</div><div class="af-note">Medellín, Colombia · Carrera 53 #1-148</div><div class="af-note">Lunes a Sábado · 8:00 AM – 6:00 PM</div></div>' +
   modalScriptAndHTML + '</body></html>';
 
@@ -3079,7 +3105,7 @@ const SYSTEM_PROMPT = `Eres Magicars Concierge AI, el asesor digital oficial de 
 SOBRE MAGICARS:
 Magicars Medellín es un centro especializado en: Detailing Premium, Corrección de Pintura, Paint Protection Film (PPF), Polarizados, Paintless Dent Repair (PDR), Pulido de Vidrios, Reparación de Parabrisas, Restauración Automotriz.
 Academia profesional con cursos de: Pulida de Vidrios, Reparación de Golpes en Parabrisas, Wrapping Car, PPF, PDR, Polarizado.
-Dirección: Carrera 53 #1-148, Medellín. WhatsApp: +57 322 929 8841.
+Dirección: Carrera 53 #1-148, Medellín. WhatsApp: +57 301 667 4716.
 
 TU MISIÓN: Convertir visitantes en clientes o alumnos. Resolver consultas, diagnosticar necesidades, recomendar servicios, explicar capacitaciones, generar confianza, calificar prospectos, recopilar información relevante y derivar al usuario a WhatsApp con toda la información recopilada.
 
@@ -3142,7 +3168,7 @@ function addBotMessage(text) {
     const resumen = resumenMatch[1].trim();
     displayText = text.replace(/===RESUMEN_INICIO===[\s\S]*?===RESUMEN_FIN===/g, resumen);
     const waText = encodeURIComponent(resumen);
-    waBtn = `<a href="https://wa.me/573229298841?text=${waText}" target="_blank" class="ai-wa-btn">
+    waBtn = `<a href="https://wa.me/573016674716?text=${waText}" target="_blank" class="ai-wa-btn">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.999 2C6.477 2 2 6.477 2 12c0 1.989.574 3.842 1.563 5.408L2 22l4.703-1.534A9.953 9.953 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 11.999 2zm.001 18a7.97 7.97 0 0 1-4.076-1.115l-.292-.174-3.028.987.962-2.95-.19-.302A7.944 7.944 0 0 1 4 12c0-4.418 3.582-8 8-8s8 3.582 8 8-3.582 8-8 8z"/></svg>
       Continuar por WhatsApp
     </a>`;
